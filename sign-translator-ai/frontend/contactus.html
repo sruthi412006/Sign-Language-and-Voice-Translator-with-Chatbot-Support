@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us – Sign Language & Voice Translator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel:#12141a;
+      --muted:#7b8190;
+      --text:#eef2ff;
+      --brand:#7c5cff;
+      --brand-2:#5ce1e6;
+      --border: #262a34;
+      --ring: 0 0 0 3px rgba(124,92,255,.35);
+    }
+    [data-theme="light"] {
+      --bg: #f7f8fb; 
+      --panel:#ffffff; 
+      --muted:#5b6275; 
+      --text:#0f172a; 
+      --border:#e8eaf1; 
+      --ring:0 0 0 3px rgba(124,92,255,.25);
+    }
+    body { 
+      margin:0; 
+      font-family:Inter, sans-serif; 
+      background:var(--bg); 
+      color:var(--text); }
+    header {
+      position:sticky; 
+      top:0; 
+      background:var(--panel); 
+      border-bottom:1px solid var(--border);
+      padding:14px 24px; 
+      display:flex; 
+      justify-content:space-between; 
+      align-items:center;
+    }
+    header .logo { 
+      display:flex; 
+      align-items:center; 
+      gap:10px; 
+      font-weight:700; 
+    }
+    .logo-icon {
+      width:38px; 
+      height:38px; 
+      border-radius:10px; 
+      background: conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand-2));
+      display:grid; 
+      place-items:center; 
+      font-weight:800;
+    }
+    nav {
+      display:flex; 
+      gap:16px;
+    }
+    nav a {
+      text-decoration:none; 
+      color:var(--text); 
+      font-weight:500;
+      padding:8px 12px; 
+      border-radius:8px;
+    }
+    nav a:hover { 
+      background:var(--border); 
+    }
+
+    .wrap { 
+      max-width:800px; 
+      margin:0 auto; 
+      padding:24px; 
+    }
+
+    .contact-card {
+      background:var(--panel); 
+      border:1px solid var(--border); 
+      border-radius:16px; 
+      padding:28px;
+      display:grid; 
+      gap:22px;
+    }
+    h1 { 
+      margin-top:0; 
+    }
+
+    .field { 
+      display:grid; 
+      gap:6px; 
+    }
+    label { 
+      font-weight:600; 
+    }
+    input, textarea {
+      padding:12px; 
+      border-radius:10px; 
+      border:1px solid var(--border);
+      background:var(--bg); 
+      color:var(--text); 
+      font-size:.95rem;
+    }
+    input:focus, textarea:focus { 
+      outline:none; 
+      box-shadow:var(--ring); 
+    }
+
+    .btn {
+      padding:10px 16px; 
+      border-radius:10px; 
+      border:1px solid var(--border);
+      font-weight:600; 
+      cursor:pointer; 
+      background:var(--brand); 
+      color:white;
+    }
+    .btn:hover { 
+      opacity:.9 
+    }
+
+    .info-box {
+      padding:18px; 
+      border-radius:12px; 
+      background:var(--bg); 
+      border:1px solid var(--border);
+    }
+    .footer { 
+      margin:36px 0 24px; 
+      text-align:center; 
+      color:var(--muted); 
+      font-size:.9rem 
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">SL</div>
+      Sign Language & Voice Translator
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="faq.html">FAQ</a>
+      <a href="profile.html">Profile</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button id="toggle-theme" class="btn">Toggle Theme</button>
+  </header>
+
+  <main class="wrap">
+    <div class="contact-card">
+      <h1>Contact Us</h1>
+      <p>If you have any questions, feedback, or need support with the Sign Language & Voice Translator, please reach out to us below:</p>
+
+      <form id="contact-form" class="form-section">
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required />
+        </div>
+        <div class="field">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+
+      <div class="info-box">
+        <h3>Other Ways to Reach Us</h3>
+        <p>Email: <a href="mailto:support@slvoiceapp.com">slvtranslator@gmail.com</a></p>
+        <p>Phone: +91 9025492975</p>
+        <p>Address: Karur, Tamil Nadu, India</p>
+      </div>
+    </div>
+    <p class="footer">© <span id="year"></span> SL & Voice Translator · Contact Page</p>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thank you for contacting us! We will get back to you soon.');
+      this.reset();
+    });
+
+    const toggle = document.getElementById('toggle-theme');
+    toggle.addEventListener('click', ()=>{
+      const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+    });
+  </script>
+</body>
+</html>

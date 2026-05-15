@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Translator – SL & Voice</title>
+
+<style>
+  body {
+    font-family: Arial;
+    background:#0b0c10;
+    color:#eef2ff;
+    margin:0;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s ease;
+  }
+
+  nav a {
+    text-decoration:none;
+    margin:0 10px;
+    color:var(--text); 
+    font-weight:500;
+    padding:8px 12px; 
+    border-radius:8px;
+  }
+
+  .btn {
+    background:#7c5cff;
+    border:none;
+    padding:8px 14px;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:8px;
+  }
+
+  main {
+    display:flex;
+    gap:20px;
+    padding:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .box {
+    background:#12141a;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #262a34;
+    width:300px;
+  }
+
+  textarea, select {
+    width:95%;
+    padding:10px;
+    border-radius:6px;
+    margin-top:8px;
+  }
+
+  video {
+    width:100%;
+    height:200px;
+    background:black;
+  }
+
+  img {
+    width:70px;
+    margin:5px;
+  }
+  header {
+      position:sticky; 
+      top:0; 
+      background:var(--panel); 
+      border-bottom:1px solid var(--border);
+      padding:14px 24px; 
+      display:flex; 
+      justify-content:space-between; 
+      align-items:center;
+    }
+    header .logo { 
+      display:flex; 
+      align-items:center; 
+      gap:10px; 
+      font-weight:700; 
+    }
+    .logo-icon {
+      width:38px; 
+      height:38px; 
+      border-radius:10px; 
+      background: conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand-2));
+      display:grid; 
+      place-items:center; 
+      font-weight:800;
+    }
+    nav { 
+      display:flex; 
+      gap:16px; 
+    }
+    nav a:hover { 
+      background:var(--border); 
+    }
+
+    :root {
+  --bg: #0b0c10;
+  --panel: #12141a;
+  --text: #eef2ff;
+  --border: #262a34;
+  --brand: #7c5cff;
+  --brand-2: #00d4ff;
+}
+
+/* LIGHT THEME */
+[data-theme="light"] {
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --brand: #4f46e5;
+  --brand-2: #06b6d4;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+      <div class="logo-icon">SL</div>
+      Sign Language & Voice Translator
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="faq.html">FAQ</a>
+      <a href="profile.html">Profile</a>
+      <a href="contactus.html">Contact</a>
+    </nav>
+    <div class="top-actions">
+  <button id="toggle-theme" class="btn">Toggle Theme</button>
+</div>
+  </header>
+
+<main>
+
+<!-- SIGN → TEXT -->
+<div class="box">
+  <h3>Sign → Text</h3>
+
+  <video id="video" autoplay></video>
+  <select id="language">
+    <option value="asl">ASL</option>
+    <option value="bsl">BSL</option>
+    <option value="isl">ISL</option>
+  </select>
+  <button class="btn" onclick="startCamera()">Enable Camera</button>
+  <button class="btn" onclick="captureSign()">Capture</button>
+
+  <textarea id="signOutput" placeholder="Detected sign..."></textarea>
+
+  <button class="btn" onclick="speak()">🔊 Speak</button>
+</div>
+
+
+<!-- TEXT → SIGN -->
+<div class="box">
+  <h3>Text → Sign</h3>
+
+  <textarea id="textInput" placeholder="Type text..."></textarea>
+
+  <select id="textLang">
+    <option value="asl">ASL</option>
+    <option value="bsl">BSL</option>
+    <option value="isl">ISL</option>
+  </select>
+
+  <button class="btn" onclick="convertText()">Convert</button>
+
+  <div id="output"></div>
+</div>
+
+
+<!-- VOICE → SIGN -->
+<div class="box">
+  <h3>Voice → Sign</h3>
+
+  <button class="btn" onclick="handleVoiceToSign()">🎤 Start</button>
+
+  <!-- IMPORTANT: separate dropdown -->
+  <select id="voiceLang">
+    <option value="asl">ASL</option>
+    <option value="bsl">BSL</option>
+    <option value="isl">ISL</option>
+  </select>
+
+  <textarea id="voiceText" placeholder="Your speech will appear here..."></textarea>
+
+  <div id="signContainer"></div>
+</div>
+
+</main>
+
+<script>
+
+/* ================= CAMERA ================= */
+let stream;
+
+async function startCamera(){
+  const video = document.getElementById("video");
+
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({video:true});
+    video.srcObject = stream;
+  }catch(e){
+    alert("Camera not working");
+  }
+}
+
+/* Fake sign detection */
+/* Fake sign detection for A–Z */
+const signMap = {
+  a: "A",
+  b: "B",
+  c: "C",
+  d: "D",
+  e: "E",
+  f: "F",
+  g: "G",
+  h: "H",
+  i: "I",
+  j: "J",
+  k: "K",
+  l: "L",
+  m: "M",
+  n: "N",
+  o: "O",
+  p: "P",
+  q: "Q",
+  r: "R",
+  s: "S",
+  t: "T",
+  u: "U",
+  v: "V",
+  w: "W",
+  x: "X",
+  y: "Y",
+  z: "Z"
+};
+
+function captureSign(){
+  let randomLetter = String.fromCharCode(97 + Math.floor(Math.random() * 26)); // a-z
+  document.getElementById("signOutput").value = signMap[randomLetter];
+}
+
+/* Speak */
+function speak(){
+  let text = document.getElementById("signOutput").value;
+  speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+}
+
+
+/* ================= TEXT → SIGN ================= */
+async function convertText(){
+
+  let text = document.getElementById("textInput").value;
+  let lang = document.getElementById("textLang").value;
+
+  // 🔥 DEBUG (VERY IMPORTANT)
+  console.log("TEXT:", text);
+  console.log("LANGUAGE SELECTED:", lang);
+
+  if(!text){
+    alert("Enter text");
+    return;
+  }
+
+  const res = await fetch("http://127.0.0.1:5000/text-to-sign", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      text: text,
+      language: lang
+    })
+  });
+
+  const data = await res.json();
+
+  console.log("BACKEND RESPONSE:", data);
+
+  let container = document.getElementById("output");
+  container.innerHTML = "";
+
+  if (!data.signs || data.signs.length === 0) {
+    container.innerHTML = "<p>No signs found</p>";
+    return;
+  }
+
+  data.signs.forEach(p => {
+    let img = document.createElement("img");
+    img.src = "http://127.0.0.1:5000/" + p;
+    img.style.width = "70px";
+    img.style.margin = "5px";
+    container.appendChild(img);
+  });
+}
+
+/* ================= VOICE → SIGN (FIXED) ================= */
+function handleVoiceToSign(){
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  const recog = new SpeechRecognition();
+
+  recog.lang = "en-US";
+  recog.start();
+
+  recog.onresult = async function(e){
+
+    let text = e.results[0][0].transcript.toLowerCase().trim();
+
+    document.getElementById("voiceText").value = text;
+
+    // ✅ FIXED: correct dropdown used
+    const lang = document.getElementById("voiceLang").value;
+
+    const res = await fetch("http://127.0.0.1:5000/text-to-sign", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        text: text,
+        language: lang
+      })
+    });
+
+    const data = await res.json();
+
+    displaySigns(data.signs);
+  };
+}
+
+
+/* ================= DISPLAY SIGNS ================= */
+function displaySigns(signs) {
+  const container = document.getElementById("signContainer");
+  container.innerHTML = "";
+
+  if (!signs || signs.length === 0) {
+    container.innerHTML = "<p>No signs found</p>";
+    return;
+  }
+
+  signs.forEach(sign => {
+    const img = document.createElement("img");
+    img.src = "http://127.0.0.1:5000/" + sign;
+    container.appendChild(img);
+  });
+}
+
+const toggleBtn = document.getElementById("toggle-theme");
+
+toggleBtn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+
+  if (current === "light") {
+    document.documentElement.removeAttribute("data-theme");
+    localStorage.setItem("theme", "dark");
+  } else {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem("theme", "light");
+  }
+});
+
+/* keep theme after refresh */
+window.onload = () => {
+  const saved = localStorage.getItem("theme");
+  if (saved === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+};
+
+</script>
+
+</body>
+</html>

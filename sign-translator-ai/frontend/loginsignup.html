@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login & Signup with Toggle Theme</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Default Dark Theme */
+    body.dark {
+      background: #121212;
+      color: #e5e5e5;
+    }
+
+    body.light {
+      background: linear-gradient(135deg, #a5b4fc, #fbcfe8);
+      color: #333;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark .container {
+      background: #1e1e1e;
+      color: #e5e5e5;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    body.dark input {
+      background: #2c2c2c;
+      color: #e5e5e5;
+      border: 1px solid #555;
+    }
+
+    button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #4f46e5;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .toggle {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .toggle a {
+      color: #4f46e5;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* OAuth buttons */
+    .oauth-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .google-btn {
+      background: #db4437;
+    }
+    .google-btn:hover {
+      background: #b33629;
+    }
+    .microsoft-btn {
+      background: #0078d4;
+    }
+    .microsoft-btn:hover {
+      background: #005a9e;
+    }
+
+    /* Small Top Success Tag */
+    .success-tag {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #d1fae5;
+      color: #065f46;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: none;
+      align-items: center;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 1000;
+      white-space: nowrap;
+    }
+
+    .success-tag button {
+      background: transparent;
+      border: none;
+      color: #065f46;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body class="dark"> <!-- Default is dark -->
+
+  <!-- Success Banner -->
+  <div class="success-tag" id="successTag">
+    <span id="successMsg">✅ Success!</span>
+    <button onclick="closeTag()">✖</button>
+  </div>
+
+  <!-- Theme Toggle Button -->
+  <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark</button>
+
+  <div class="container">
+    <!-- Login Form -->
+    <div id="loginForm">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button onclick="login()">Login</button>
+
+      <h3 style="font-family: Arial, sans-serif;">OR</h3>
+
+
+      <!-- Google & Microsoft login -->
+      <button class="oauth-btn google-btn" onclick="oauthLogin('Google')">G Continue with Google</button>
+      <button class="oauth-btn microsoft-btn" onclick="oauthLogin('Microsoft')">⊞ Continue with Microsoft</button>
+      <div class="toggle">
+        Don’t have an account? <a onclick="showSignup()">Sign Up</a>
+      </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" style="display:none;">
+      <h2>Sign Up</h2>
+      <input type="text" id="signupName" placeholder="Username" required>
+      <input type="email" id="signupEmail" placeholder="Email" required>
+      <input type="password" id="signupPassword" placeholder="Password" required>
+      <button onclick="signup()">Sign Up</button>
+
+      <h3 style="font-family: Arial, sans-serif;">OR</h3>
+
+      
+      <!-- Google & Microsoft signup -->
+      <button class="oauth-btn google-btn" onclick="oauthSignup('Google')">G Continue with Google</button>
+      <button class="oauth-btn microsoft-btn" onclick="oauthSignup('Microsoft')">⊞ Continue with Microsoft</button>
+      <div class="toggle">
+        Already have an account? <a onclick="showLogin()">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSignup() {
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("signupForm").style.display = "block";
+      document.getElementById("successTag").style.display = "none";
+    }
+
+    function showLogin() {
+      document.getElementById("signupForm").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+      document.getElementById("successTag").style.display = "none";
+    }
+
+    function login() {
+      let email = document.getElementById("loginEmail").value;
+      let password = document.getElementById("loginPassword").value;
+
+      if (email && password) {
+        showSuccess("✅ Logged in successfully!");
+      } else {
+        alert("Please enter login details.");
+      }
+    }
+
+    function signup() {
+      let name = document.getElementById("signupName").value;
+      let email = document.getElementById("signupEmail").value;
+      let password = document.getElementById("signupPassword").value;
+
+      if (name && email && password) {
+        showSuccess("✅ Signed up successfully!");
+      } else {
+        alert("Please enter signup details.");
+      }
+    }
+
+    // Google / Microsoft Login
+    function oauthLogin(provider) {
+      showSuccess(`✅ Logged in with ${provider}!`);
+    }
+
+    // Google / Microsoft Signup
+    function oauthSignup(provider) {
+      showSuccess(`✅ Signed up with ${provider}!`);
+    }
+
+    function showSuccess(message) {
+      let tag = document.getElementById("successTag");
+      document.getElementById("successMsg").innerText = message;
+      tag.style.display = "inline-flex";
+      setTimeout(() => { tag.style.display = "none"; }, 3000);
+    }
+
+    function closeTag() {
+      document.getElementById("successTag").style.display = "none";
+    }
+
+    // Toggle Theme
+    function toggleTheme() {
+      let body = document.body;
+      let btn = document.querySelector(".theme-toggle");
+
+      if (body.classList.contains("dark")) {
+        body.classList.remove("dark");
+        body.classList.add("light");
+        btn.textContent = "🌞 Light";
+      } else {
+        body.classList.remove("light");
+        body.classList.add("dark");
+        btn.textContent = "🌙 Dark";
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home – Sign Language & Voice Translator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel:#12141a;
+      --muted:#7b8190;
+      --text:#eef2ff;
+      --brand:#7c5cff;
+      --brand-2:#5ce1e6;
+      --border: #262a34;
+      --ring: 0 0 0 3px rgba(124,92,255,.35);
+    }
+    [data-theme="light"] {
+      --bg:#f7f8fb; 
+      --panel:#ffffff; 
+      --muted:#5b6275; 
+      --text:#0f172a; 
+      --border:#e8eaf1; 
+      --ring:0 0 0 3px rgba(124,92,255,.25);
+    }
+    body { 
+      margin:0; 
+      font-family:Inter, sans-serif; 
+      background:var(--bg); 
+      color:var(--text); 
+    }
+    header {
+      position:sticky; 
+      top:0; 
+      background:var(--panel); 
+      border-bottom:1px solid var(--border);
+      padding:14px 24px; 
+      display:flex; 
+      justify-content:space-between; 
+      align-items:center;
+    }
+    header .logo { 
+      display:flex; 
+      align-items:center; 
+      gap:10px; 
+      font-weight:700; 
+    }
+    .logo-icon {
+      width:38px; 
+      height:38px; 
+      border-radius:10px; 
+      background: conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand-2));
+      display:grid; 
+      place-items:center; 
+      font-weight:800;
+    }
+    nav { 
+      display:flex; 
+      gap:16px; 
+    }
+    nav a {
+      text-decoration:none; 
+      color:var(--text); 
+      font-weight:500;
+      padding:8px 12px; 
+      border-radius:8px;
+    }
+    nav a:hover { 
+      background:var(--border); 
+    }
+
+    main { 
+      max-width:1000px; 
+      margin:0 auto; 
+      padding:40px 24px; 
+    }
+    h1 { 
+      font-size:2rem; 
+      margin-bottom:16px; 
+    }
+    p { 
+      font-size:1.1rem; 
+      color:var(--muted); 
+    }
+
+    .cards { 
+      display:grid; 
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); 
+      gap:22px; 
+      margin-top:36px; 
+    }
+    .card {
+      background:var(--panel); 
+      border:1px solid var(--border); 
+      border-radius:16px; 
+      padding:24px;
+      display:flex; 
+      flex-direction:column; 
+      gap:12px;
+    }
+    .card h3 { 
+      margin:0; 
+    }
+    .btn {
+      padding:10px 16px; 
+      border-radius:10px; 
+      border:1px solid var(--border);
+      font-weight:600; 
+      cursor:pointer; 
+      background:var(--brand); 
+      color:white;
+      text-align:center; 
+      text-decoration:none;
+    }
+    .btn:hover { 
+      opacity:.9 
+    }
+    .footer { 
+      margin:48px 0 24px; 
+      text-align:center; 
+      color:var(--muted); 
+      font-size:.9rem 
+    }
+    .logout-btn {
+  padding:10px 16px;
+  border-radius:10px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+  background:red;
+  color:white;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* 🔥 controls space between buttons */
+}
+    
+  </style>
+</head>
+<body data-theme="dark">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">SL</div>
+      Sign Language & Voice Translator
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="faq.html">FAQ</a>
+      <a href="profile.html">Profile</a>
+      <a href="contactus.html">Contact</a>
+    </nav>
+    <div class="top-actions">
+  <button id="toggle-theme" class="btn">Toggle Theme</button>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+  </header>
+
+  <main>
+    <h1>Welcome to the Sign Language & Voice Translator</h1>
+    <p>Bridge communication gaps with real-time *sign language recognition, **voice translation, and a built-in **chatbot assistant*.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Start Translating</h3>
+        <p>Use our translator to convert sign language to text/voice and voice to sign language instantly.</p>
+        <a href="trans1.html" class="btn">Open Translator</a>
+      </div>
+      <div class="card">
+        <h3>Chatbot Support</h3>
+        <p>Ask questions and get instant help from our AI-powered assistant integrated in the app.</p>
+        <a href="chatbot.html" class="btn">Open Chatbot</a>
+      </div>
+      <div class="card">
+        <h3>Profile Settings</h3>
+        <p>Manage your personal info, preferred languages, and accessibility options.</p>
+        <a href="profile.html" class="btn">Go to Profile</a>
+      </div>
+      <div class="card">
+        <h3>Help & FAQ</h3>
+        <p>Find answers to common questions about features, usage, and troubleshooting.</p>
+        <a href="faq.html" class="btn">View FAQ</a>
+      </div>
+      <div class="card">
+        <h3>Contact Us</h3>
+        <p>Need more help? Reach out to our support team directly through the contact page.</p>
+        <a href="contactus.html" class="btn">Contact Support</a>
+      </div>
+    </div>
+
+    <p class="footer">© <span id="year"></span> SL & Voice Translator · Home</p>
+  </main>
+
+  <script>
+    function logout() {
+  localStorage.removeItem("loggedIn");
+  window.location.href = "login.html";
+}
+    if (localStorage.getItem("loggedIn") !== "true") {
+  window.location.href = "login.html";
+}
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('toggle-theme');
+    toggle.addEventListener('click', ()=>{
+      const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+    });
+  </script>
+</body>
+</html>

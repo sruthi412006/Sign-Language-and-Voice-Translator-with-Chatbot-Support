@@ -1,0 +1,6 @@
+flask
+opencv-python
+mediapipe
+pyttsx3
+speechrecognition
+pyaudio

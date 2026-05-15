@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b0c10;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.box {
+  background: #12141a;
+  padding: 25px;
+  border-radius: 12px;
+  width: 320px;
+  box-shadow: 0 0 10px rgba(124,92,255,0.3);
+}
+
+h2 {
+  text-align: center;
+  color: #7c5cff;
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #262a34;
+  background: #0b0c10;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #7c5cff;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.note {
+  font-size: 12px;
+  text-align: center;
+  color: #7b8190;
+  margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+  <h2>My Profile</h2>
+
+  <!-- Username -->
+  <label>Username</label>
+  <input type="text" id="name" placeholder="Enter username">
+
+  <!-- Email -->
+  <label>Email</label>
+  <input type="email" id="email" placeholder="Enter email">
+
+  <!-- Language -->
+  <label>Preferred Sign Language</label>
+  <select id="language">
+    <option value="asl">ASL</option>
+    <option value="bsl">BSL</option>
+    <option value="isl">ISL</option>
+  </select>
+
+  <!-- Country -->
+  <label>Country</label>
+  <input type="text" id="country" placeholder="Enter country">
+
+  <button onclick="saveProfile()">Save Profile</button>
+
+  <div class="note">
+    Data stored locally in browser
+  </div>
+
+</div>
+
+<script>
+
+/* SAVE PROFILE */
+function saveProfile() {
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const language = document.getElementById("language").value;
+  const country = document.getElementById("country").value;
+
+  localStorage.setItem("name", name);
+  localStorage.setItem("email", email);
+  localStorage.setItem("selectedLanguage", language);
+  localStorage.setItem("country", country);
+
+  alert("Profile saved successfully!");
+
+  // ✅ KEEP DATA ON SCREEN
+  loadProfile();
+}
+
+/* LOAD PROFILE DATA */
+function loadProfile() {
+  document.getElementById("name").value =
+    localStorage.getItem("name") || "";
+
+  document.getElementById("email").value =
+    localStorage.getItem("email") || "";
+
+  document.getElementById("language").value =
+    localStorage.getItem("selectedLanguage") || "asl";
+
+  document.getElementById("country").value =
+    localStorage.getItem("country") || "";
+}
+
+/* AUTO LOAD ON PAGE OPEN */
+window.onload = function () {
+  loadProfile();
+};
+
+</script>
+
+</body>
+</html>
